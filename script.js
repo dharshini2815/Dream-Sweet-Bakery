@@ -542,8 +542,71 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(section => {
     observer.observe(section);
 });
+function addToCart(item) {
 
+    let existing = cart.find(
+        product => product.name === item.name
+    );
 
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...item,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(item.name + " Added to Cart!");
+}
+function updateCart() {
+
+    let cartItems = document.getElementById("cartItems");
+    let cartCount = document.getElementById("cartCount");
+    let total = document.getElementById("total");
+    let checkoutTotal = document.getElementById("checkoutTotal");
+
+    cartItems.innerHTML = "";
+
+    let count = 0;
+    let amount = 0;
+
+    cart.forEach((item, index) => {
+
+        count += item.quantity;
+        amount += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-row">
+                <span>${item.name}</span>
+                <span>₹${item.price}</span>
+                <span>Qty: ${item.quantity}</span>
+                <button onclick="removeCartItem(${index})">
+                    Remove
+                </button>
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "Your cart is empty!";
+    }
+
+    cartCount.innerText = count;
+    total.innerText = amount;
+    checkoutTotal.innerText = amount;
+}
+const addBtn = document.createElement("button");
+
+addBtn.innerText = "Add to Cart 🛒";
+
+addBtn.onclick = function() {
+    addToCart(item);
+};
+
+card.appendChild(addBtn);
 // FIRST DISPLAY
 
 showProducts(items);
